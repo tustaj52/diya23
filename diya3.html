@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Heart - Happy Birthday Shrestha</title>
+    <!-- Include Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Include Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply custom fonts */
+        body {
+            font-family: 'Lato', sans-serif;
+            /* Soft gradient background */
+            background: linear-gradient(135deg, #fff1f2 0%, #fde6ff 100%);
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+        }
+        
+        .font-fancy {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* --- Page Load Animation --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        /* --- Heart Pulse Animation (for header) --- */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .animate-heart-pulse {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* --- Clickable Heart Animation --- */
+        .click-heart {
+            position: fixed; /* Use fixed to position relative to viewport */
+            font-size: 2.5rem;
+            color: #ef4444; /* red-500 */
+            pointer-events: none;
+            user-select: none;
+            animation: popUpFade 1s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes popUpFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -150%) scale(1); /* Move up as it fades */
+            }
+        }
+
+        /* --- Floating Hearts Background --- */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #fecdd3; /* pink-200 */
+            font-size: 1rem;
+            animation: floatUp 10s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Ensure video controls are visible */
+        video::-webkit-media-controls-panel {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Style for gallery images */
+        .gallery-image {
+            width: 100%;
+            height: 400px; /* Fixed height for consistency */
+            object-fit: cover; /* Crop images to fit */
+            border-radius: 0.75rem; /* rounded-xl */
+            transition: transform 0.3s ease;
+        }
+        .gallery-image:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen">
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto p-4 sm:p-8 space-y-12 animate-fade-in relative z-10">
+
+        <!-- Header: Website Title -->
+        <header class="text-center">
+            <h1 class="font-fancy text-6xl sm:text-8xl text-pink-600">My Heart</h1>
+            <div class="text-red-500 text-4xl mt-2 animate-heart-pulse" aria-label="pulsing heart">
+                &hearts;
+            </div>
+        </header>
+
+        <!-- Hero Image (Green Saree) -->
+        <section class="flex justify-center">
+            <img 
+                src="WhatsApp Image 2025-10-25 at 00.39.24_b162184a.jpg" 
+                alt="Shrestha in a beautiful green saree" 
+                class="w-full max-w-md mx-auto rounded-xl shadow-2xl object-cover clickable-image cursor-pointer"
+                onerror="this.src='https://placehold.co/600x800/f8bbd0/4a044e?text=My+Dearest+Shrestha'; this.onerror=null;">
+        </section>
+
+        <!-- Birthday Message -->
+        <section class="text-center space-y-4">
+            <h2 class="font-fancy text-5xl sm:text-7xl text-purple-700">Happy 17th Birthday,</h2>
+            <h1 class="font-fancy text-6xl sm:text-8xl text-purple-800">My Dearest Shrestha!</h1>
+        </section>
+
+        <!-- Beautiful Paragraph Card -->
+        <section class="bg-white/80 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-xl border border-white/50">
+            <p class="text-lg sm:text-xl leading-relaxed text-gray-700 text-center">
+                My dearest Shrestha, from the moment you came into my life, you've made every day brighter. Your smile, your kindness, and the way you see the world fill my heart with a love I never knew was possible. Today, as you celebrate your 17th birthday, I'm celebrating <strong>you</strong> – everything you are and everything you're yet to become. You're not just my love; you're my best friend and my greatest adventure. May this year bring you all the joy, success, and happiness you deserve. Happy Birthday, my heart.
+            </p>
+        </section>
+
+        <!-- NEW: "Us" Photo Section -->
+        <section class="bg-white/80 backdrop-blur-sm p-4 sm:p-6 rounded-2xl shadow-xl border border-white/50">
+            <h3 class="font-fancy text-4xl text-center text-pink-600 mb-4">Us</h3>
+            <img 
+                src="IMG-20251025-WA0004.jpg" 
+                alt="Us together" 
+                class="w-full max-w-md mx-auto rounded-xl object-cover clickable-image cursor-pointer"
+                onerror="this.src='https://placehold.co/600x800/ef9a9a/4a044e?text=Us+Together'; this.onerror=null;">
+            <p class="text-center text-lg text-purple-700 mt-4">My favorite place is right next to you.</p>
+        </section>
+
+        <!-- Info and Video Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            
+            <!-- Info Card -->
+            <div class="bg-white/80 backdrop-blur-sm p-6 sm:p-8 rounded-2xl shadow-xl border border-white/50 space-y-4 h-full flex flex-col justify-center">
+                <h3 class="font-fancy text-4xl text-pink-600 border-b border-pink-200 pb-2">About My Love</h3>
+                <ul class="space-y-3 text-gray-700 text-lg">
+                    <li><strong>Name:</strong> Shrestha Dutta</li>
+                    <li><strong>Birthday:</strong> October 27, 2008</li>
+                    <li><strong>Hometown:</strong> Malda, West Bengal</li>
+                    <!-- NEW: Instagram Link -->
+                    <li class="flex items-center space-x-2">
+                        <!-- Instagram SVG Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-500 shrink-0">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                        </svg>
+                        <a href="https://www.instagram.com/___diyyaa_/?hl=en" target="_blank" rel="noopener noreferrer" class="text-purple-700 hover:text-pink-600 transition-colors duration-200 truncate">
+                            @___diyyaa_
+                        </a>
+                    </li>
+                    <li class="pt-2">
+                        <strong class="text-purple-700 text-xl">Today, the world celebrates 17 amazing years of you!</strong>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Video Section -->
+            <div class="bg-white/80 backdrop-blur-sm p-4 sm:p-6 rounded-2xl shadow-xl border border-white/50 flex flex-col justify-between">
+                <h3 class="font-fancy text-4xl text-center text-pink-600 mb-4">That Beautiful Smile</h3>
+                <video 
+                    class="w-full rounded-xl" 
+                    controls 
+                    loop 
+                    autoplay 
+                    muted 
+                    playsinline
+                    onerror="this.outerHTML='<div class=\'text-center p-4 text-red-500 bg-red-100 rounded-lg\'>Video could not be loaded.</div>'">
+                    <source src="WhatsApp Video 2025-10-25 at 00.39.32_f10689a9.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+        <!-- NEW: Photo Gallery Section -->
+        <section class="bg-white/80 backdrop-blur-sm p-4 sm:p-6 rounded-2xl shadow-xl border border-white/50">
+            <h3 class="font-fancy text-4xl text-center text-pink-600 mb-6">Moments We Share</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- Photo 1 (Red Dress) -->
+                <img 
+                    src="WhatsApp Image 2025-10-25 at 00.39.29_e2fc634a.jpg" 
+                    alt="Shrestha in a red dress" 
+                    class="gallery-image clickable-image cursor-pointer"
+                    onerror="this.src='https://placehold.co/400x400/ef9a9a/4a044e?text=Beautiful+in+Red'; this.onerror=null;">
+                
+                <!-- Photo 2 (Patterned Saree) -->
+                <img 
+                    src="IMG-20251025-WA0002.jpg" 
+                    alt="Shrestha in a patterned saree" 
+                    class="gallery-image clickable-image cursor-pointer"
+                    onerror="this.src='https://placehold.co/400x400/f8bbd0/4a044e?text=Stunning'; this.onerror=null;">
+
+                <!-- Photo 3 (B&W) -->
+                <img 
+                    src="IMG-20251025-WA0003.jpg" 
+                    alt="Shrestha in black and white" 
+                    class="gallery-image clickable-image cursor-pointer sm:col-span-2 md:col-span-1"
+                    onerror="this.src='https://placehold.co/400x400/bdbdbd/000000?text=Timeless+Beauty'; this.onerror=null;">
+            </div>
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-600 py-8">
+            <p class="font-fancy text-3xl text-pink-500">Made with all my love</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Clickable Heart Effect ---
+            document.addEventListener('click', (e) => {
+                // Check if the clicked element has the 'clickable-image' class
+                if (e.target.classList.contains('clickable-image')) {
+                    createHeartPop(e);
+                }
+            });
+
+            function createHeartPop(e) {
+                const heart = document.createElement('div');
+                heart.classList.add('click-heart');
+                heart.innerHTML = '&hearts;';
+                
+                // Position at click coordinates
+                heart.style.left = `${e.clientX}px`;
+                heart.style.top = `${e.clientY}px`;
+
+                document.body.appendChild(heart);
+
+                // Remove the heart after the animation finishes
+                setTimeout(() => {
+                    heart.remove();
+                }, 1000);
+            }
+
+            // --- Floating Hearts Background Effect ---
+            const heartsContainer = document.getElementById('hearts-container');
+            
+            // Only create hearts if the container exists
+            if (heartsContainer) {
+                const heartCount = 20; // Number of hearts
+
+                function createFloatingHeart() {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '&hearts;';
+                    
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.animationDuration = `${Math.random() * 5 + 5}s`; // Duration 5-10s
+                    heart.style.animationDelay = `${Math.random() * 5}s`; // Start at different times
+                    heart.style.fontSize = `${Math.random() * 1 + 0.5}rem`; // Vary size
+                    
+                    heartsContainer.appendChild(heart);
+
+                    // Remove heart after animation to prevent buildup
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 10000); // Should match animation duration
+                }
+
+                // Create initial hearts and then add new ones periodically
+                for (let i = 0; i < heartCount; i++) {
+                    createFloatingHeart();
+                }
+                // Add a new heart every second
+                const heartInterval = setInterval(createFloatingHeart, 1000);
+
+                // Optional: clear interval if window is hidden to save resources
+                document.addEventListener("visibilitychange", () => {
+                    if (document.hidden) {
+                        clearInterval(heartInterval);
+                    } else {
+                        // Check if interval is already running
+                        if (typeof heartInterval !== 'undefined') {
+                             // It's already running or we should restart it
+                             // For simplicity, we'll let the existing one continue
+                             // A more complex implementation would restart it here
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+
